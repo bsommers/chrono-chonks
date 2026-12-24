@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrono-Chonks &amp; The Tardy Jessie — a cozy storybook treat heist</title>
+<meta name="description" content="Chrono-Chonks &amp; The Tardy Jessie is a cozy, hand-painted storybook 3D puzzle platformer for your browser. Swap between a very round orange cat and a tiny cat who is two seconds late, and pull off the treat heist before the clock strikes 6:00.">
+<meta name="theme-color" content="#f29a3e">
+<link rel="canonical" href="https://bsommers.github.io/chrono-chonks/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chrono-Chonks &amp; The Tardy Jessie">
+<meta property="og:title" content="Chrono-Chonks &amp; The Tardy Jessie">
+<meta property="og:description" content="A cozy storybook treat heist for one player and two cats. One is very round. One is two seconds late. Dinner is at 6:00. Free, in your browser.">
+<meta property="og:url" content="https://bsommers.github.io/chrono-chonks/">
+<meta property="og:image" content="https://bsommers.github.io/chrono-chonks/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A round orange cat loafing in a sunbeam beside a tiny blue-gray cat and her lavender ghost, under a clock reading almost six.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chrono-Chonks &amp; The Tardy Jessie">
+<meta name="twitter:description" content="A cozy storybook treat heist for one player and two cats. Free, in your browser.">
+<meta name="twitter:image" content="https://bsommers.github.io/chrono-chonks/assets/social-card.png">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..900,0..100,0..1&amp;family=Nunito:ital,wght@0,400..900;1,400..900&amp;display=swap">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Shared cat drawings -->
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="sym-barnaby" viewBox="-150 -190 320 200">
+      <!-- tail -->
+      <path d="M92 -26 C150 -22 158 -84 118 -86" fill="none" stroke="#e58a2c" stroke-width="22" stroke-linecap="round"/>
+      <path d="M131 -80 C126 -85 122 -86 118 -86" fill="none" stroke="#fde2b5" stroke-width="22" stroke-linecap="round"/>
+      <!-- loaf -->
+      <path d="M-118 -4 C-140 -60 -100 -122 0 -124 C92 -124 132 -70 116 -4 C112 6 -112 6 -118 -4 Z" fill="#f29a3e"/>
+      <path d="M-40 -122 C10 -128 70 -118 100 -84 C70 -100 20 -108 -40 -104 Z" fill="#f7b25e" opacity=".8"/>
+      <g fill="none" stroke="#d6741a" stroke-width="9" stroke-linecap="round">
+        <path d="M14 -121 q6 16 2 30"/>
+        <path d="M46 -116 q8 16 4 32"/>
+        <path d="M78 -102 q9 14 6 30"/>
+        <path d="M104 -78 q6 10 4 22"/>
+      </g>
+      <ellipse cx="6" cy="-14" rx="84" ry="16" fill="#fde2b5" opacity=".85"/>
+      <!-- tucked paws -->
+      <ellipse cx="-88" cy="-5" rx="20" ry="9" fill="#fde2b5"/>
+      <ellipse cx="-44" cy="-5" rx="20" ry="9" fill="#fde2b5"/>
+      <!-- head -->
+      <path d="M-118 -112 L-124 -166 L-82 -146 Z" fill="#f29a3e"/>
+      <path d="M-26 -112 L-18 -166 L-60 -146 Z" fill="#f29a3e"/>
+      <path d="M-112 -128 L-115 -152 L-94 -142 Z" fill="#f4b3a0"/>
+      <path d="M-32 -128 L-28 -152 L-50 -142 Z" fill="#f4b3a0"/>
+      <ellipse cx="-72" cy="-98" rx="58" ry="50" fill="#f5a54c"/>
+      <g fill="none" stroke="#d6741a" stroke-width="7" stroke-linecap="round">
+        <path d="M-72 -144 v14"/>
+        <path d="M-88 -141 l3 12"/>
+        <path d="M-56 -141 l-3 12"/>
+        <path d="M-126 -100 h12"/>
+        <path d="M-124 -84 h11"/>
+        <path d="M-18 -100 h-12"/>
+        <path d="M-20 -84 h-11"/>
+      </g>
+      <ellipse cx="-72" cy="-80" rx="27" ry="18" fill="#fde2b5"/>
+      <ellipse cx="-104" cy="-86" rx="9" ry="6" fill="#f4a090" opacity=".55"/>
+      <ellipse cx="-40" cy="-86" rx="9" ry="6" fill="#f4a090" opacity=".55"/>
+      <g fill="none" stroke="#3a2740" stroke-width="4" stroke-linecap="round">
+        <path d="M-100 -104 q9 9 18 0"/>
+        <path d="M-62 -104 q9 9 18 0"/>
+        <path d="M-72 -82 q-7 9 -15 2"/>
+        <path d="M-72 -82 q7 9 15 2"/>
+      </g>
+      <path d="M-78 -91 h12 l-6 8 Z" fill="#e58aa0"/>
+      <g fill="none" stroke="#fff7e6" stroke-width="2" stroke-linecap="round" opacity=".9">
+        <path d="M-98 -80 l-30 -4"/><path d="M-98 -74 l-28 6"/>
+        <path d="M-46 -80 l30 -4"/><path d="M-46 -74 l28 6"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-jessie" viewBox="-40 -70 80 74">
+      <path d="M-22 -20 q-16 -10 -8 -34" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <rect x="-19" y="-12" width="7" height="14" rx="3.500" fill="currentColor"/>
+      <rect x="-8" y="-12" width="7" height="14" rx="3.500" fill="currentColor"/>
+      <rect x="6" y="-12" width="7" height="14" rx="3.500" fill="currentColor"/>
+      <rect x="16" y="-12" width="7" height="14" rx="3.500" fill="currentColor"/>
+      <ellipse cx="0" cy="-20" rx="26" ry="15" fill="currentColor"/>
+      <path d="M5 -48 L7 -66 L19 -54 Z" fill="currentColor"/>
+      <path d="M21 -54 L33 -66 L33 -46 Z" fill="currentColor"/>
+      <circle cx="19" cy="-40" r="17" fill="currentColor"/>
+      <ellipse cx="22" cy="-33" rx="9" ry="6" fill="#fff" opacity=".45"/>
+      <circle cx="13" cy="-42" r="3.600" fill="#3a2740"/>
+      <circle cx="27" cy="-42" r="3.600" fill="#3a2740"/>
+      <circle cx="14.200" cy="-43.200" r="1.200" fill="#fff"/>
+      <circle cx="28.200" cy="-43.200" r="1.200" fill="#fff"/>
+      <path d="M18 -36 h4 l-2 3 Z" fill="#e58aa0"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Chrono-Chonks and The Tardy Jessie, home">
+    <img src="assets/logo.svg" width="44" height="44" alt="">
+    <span>Chrono-Chonks</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#duo">The duo</a>
+    <a href="#controls">Controls</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#run">Run it</a>
+    <a class="nav-cta" href="play/">Play</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="motes" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="sticker">Free in your browser</span> <span class="eyebrow-text">A cozy storybook treat heist</span></p>
+    <h1>
+      <span class="h1-main">Chrono-Chonks</span>
+      <span class="h1-sub"><span class="amp">&amp;</span> The Tardy Jessie</span>
+    </h1>
+    <p class="lede">One cat is <strong>very round</strong>. One cat is <strong>two seconds late</strong>. Together they raid the oversized Sunlit Conservatory &amp; Clockwork Kitchen before the Grandfather Clock of Dinner strikes&nbsp;6:00.</p>
+    <div class="cta-row">
+      <a class="play-btn" href="play/">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.900l12.500-7.500a1 1 0 0 0 0-1.800L8.500 3.600A1 1 0 0 0 7 4.500Z" fill="currentColor"/></svg>
+        <span>Play now</span>
+      </a>
+      <a class="ghost-btn" href="https://github.com/bsommers/chrono-chonks">Read the source</a>
+    </div>
+    <p class="fineprint">No install, no sign-up. Keyboard required. Turn the sound on.</p>
+  </div>
+
+  <div class="hero-art">
+    <div class="clock-chip" aria-hidden="true">Dinner clock <b id="clock-readout">5:54</b></div>
+    <svg class="scene" viewBox="0 0 640 440" role="img" aria-label="A round orange cat naps in a slanted sunbeam while a tiny blue-gray cat scurries beside him, trailed by her lavender ghost. A grandfather clock reads a few minutes before six.">
+      <defs>
+        <linearGradient id="g-wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fbdcae"/><stop offset="1" stop-color="#f6c391"/>
+        </linearGradient>
+        <linearGradient id="g-beam" x1="0" y1="0" x2="0.500" y2="1">
+          <stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset="1" stop-color="#ffd166" stop-opacity=".15"/>
+        </linearGradient>
+        <linearGradient id="g-floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#c9616b"/><stop offset="1" stop-color="#a84a5c"/>
+        </linearGradient>
+        <radialGradient id="g-pool" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+        </radialGradient>
+        <pattern id="p-wall" width="44" height="44" patternUnits="userSpaceOnUse">
+          <circle cx="11" cy="11" r="2.500" fill="#e9a86e" opacity=".5"/>
+          <circle cx="33" cy="33" r="2.500" fill="#e9a86e" opacity=".5"/>
+        </pattern>
+        <clipPath id="c-scene"><rect width="640" height="440" rx="28"/></clipPath>
+      </defs>
+      <g clip-path="url(#c-scene)">
+        <rect width="640" height="440" fill="url(#g-wall)"/>
+        <rect width="640" height="440" fill="url(#p-wall)"/>
+        <!-- wainscot + floor -->
+        <rect y="300" width="640" height="62" fill="#e7a66f"/>
+        <rect y="300" width="640" height="6" fill="#c98250"/>
+        <rect y="356" width="640" height="84" fill="url(#g-floor)"/>
+        <g fill="none" stroke="#f3c98f" stroke-width="3" opacity=".55">
+          <path d="M-10 384 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+          <path d="M-10 418 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+        </g>
+
+        <!-- window -->
+        <path d="M40 176 V86 a58 58 0 0 1 116 0 V176 Z" fill="#fff6d8" stroke="#8a5a44" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M98 30 V176 M40 110 H156" stroke="#8a5a44" stroke-width="5"/>
+        <rect x="30" y="174" width="136" height="12" rx="4" fill="#8a5a44"/>
+
+        <!-- shelf with the prize -->
+        <rect x="236" y="150" width="210" height="12" rx="4" fill="#8a5a44"/>
+        <path d="M256 162 v20 M426 162 v20" stroke="#8a5a44" stroke-width="6" stroke-linecap="round"/>
+        <g class="jar">
+          <rect x="356" y="92" width="56" height="58" rx="12" fill="#fdf4dc" stroke="#3a2740" stroke-width="3"/>
+          <rect x="352" y="82" width="64" height="14" rx="5" fill="#b9a6e8" stroke="#3a2740" stroke-width="3"/>
+          <g fill="#f29a3e"><circle cx="370" cy="136" r="6"/><circle cx="384" cy="130" r="6"/><circle cx="398" cy="137" r="6"/><circle cx="377" cy="122" r="6"/><circle cx="393" cy="120" r="6"/></g>
+          <path d="M366 106 h36" stroke="#3a2740" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+        </g>
+        <path d="M268 150 v-22 q0 -8 8 -8 h22 q8 0 8 8 v22 Z" fill="#a9b6cf" stroke="#3a2740" stroke-width="3"/>
+        <path d="M287 120 q-14 -26 -4 -44 M287 120 q10 -22 26 -30 M287 120 q-2 -24 6 -40" fill="none" stroke="#6f9a6a" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- grandfather clock -->
+        <g>
+          <path d="M498 70 q42 -44 84 0 Z" fill="#5a3550"/>
+          <rect x="498" y="68" width="84" height="290" rx="8" fill="#6b4060"/>
+          <rect x="490" y="346" width="100" height="16" rx="5" fill="#5a3550"/>
+          <rect x="516" y="176" width="48" height="150" rx="10" fill="#3a2740"/>
+          <g class="pendulum">
+            <path d="M540 178 V288" stroke="#ffd166" stroke-width="4"/>
+            <circle cx="540" cy="296" r="13" fill="#ffd166"/>
+          </g>
+          <circle cx="540" cy="122" r="34" fill="#fff6d8" stroke="#ffd166" stroke-width="5"/>
+          <g stroke="#3a2740" stroke-width="3" stroke-linecap="round">
+            <path d="M540 94v6"/><path d="M540 144v6"/><path d="M512 122h6"/><path d="M562 122h6"/>
+          </g>
+          <path id="hand-hour" d="M540 122 V104" stroke="#3a2740" stroke-width="5" stroke-linecap="round" transform="rotate(177 540 122)"/>
+          <path id="hand-min" d="M540 122 V97" stroke="#3a2740" stroke-width="3.500" stroke-linecap="round" transform="rotate(324 540 122)"/>
+          <path id="hand-sec" d="M540 128 V95" stroke="#d9534f" stroke-width="1.800" stroke-linecap="round"/>
+          <circle cx="540" cy="122" r="3.500" fill="#d9534f"/>
+        </g>
+
+        <!-- sunbeams -->
+        <ellipse cx="250" cy="372" rx="190" ry="26" fill="url(#g-pool)"/>
+        <g class="beams">
+          <path class="beam b1" d="M44 60 L98 30 L330 372 L120 372 Z" fill="url(#g-beam)"/>
+          <path class="beam b2" d="M110 34 L154 70 L440 372 L350 372 Z" fill="url(#g-beam)"/>
+        </g>
+
+        <!-- Barnaby -->
+        <ellipse cx="226" cy="364" rx="140" ry="12" fill="#3a2740" opacity=".22"/>
+        <g class="breathe">
+          <use href="#sym-barnaby" x="76" y="176" width="320" height="200"/>
+        </g>
+        <g class="zzz" fill="#3a2740" font-family="Fraunces, Georgia, serif" font-weight="800" font-style="italic">
+          <text x="196" y="204" font-size="22">z</text>
+          <text x="214" y="182" font-size="28">z</text>
+          <text x="238" y="156" font-size="36">Z</text>
+        </g>
+        <g class="braincell"><circle cx="154" cy="196" r="6" fill="#fff6d8" stroke="#ffd166" stroke-width="3"/></g>
+
+        <!-- Jessie + her tardy ghost -->
+        <g class="pace ghost"><g class="hop ghost"><use href="#sym-jessie" x="396" y="296" width="80" height="74" color="#b9a6e8" opacity=".6"/></g></g>
+        <g class="pace"><g class="hop">
+          <ellipse cx="436" cy="366" rx="26" ry="5" fill="#3a2740" opacity=".2"/>
+          <use href="#sym-jessie" x="396" y="296" width="80" height="74" color="#a9b6cf"/>
+        </g></g>
+
+        <path class="beam b3" d="M44 60 L98 30 L330 372 L120 372 Z" fill="#fff3c4" opacity=".12"/>
+      </g>
+      <rect x="2" y="2" width="636" height="436" rx="27" fill="none" stroke="#3a2740" stroke-width="4"/>
+    </svg>
+    <p class="art-caption">Barnaby is napping in a sunbeam. Jessie is late. The ghost is where she was two seconds ago.</p>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Tummy Slam</span><b>&#9670;</b><span>Tardy Rewind</span><b>&#9670;</b><span>Purr-Quake</span><b>&#9670;</b><span>Loaf Mode</span><b>&#9670;</b><span>Dinner at 6:00</span><b>&#9670;</b><span>Two cats, one braincell</span><b>&#9670;</b>
+    <span>Tummy Slam</span><b>&#9670;</b><span>Tardy Rewind</span><b>&#9670;</b><span>Purr-Quake</span><b>&#9670;</b><span>Loaf Mode</span><b>&#9670;</b><span>Dinner at 6:00</span><b>&#9670;</b><span>Two cats, one braincell</span><b>&#9670;</b>
+  </div>
+</div>
+
+<!-- ============ DUO ============ -->
+<section class="section" id="duo" aria-labelledby="duo-h">
+  <header class="section-head">
+    <p class="kicker">Meet the duo</p>
+    <h2 id="duo-h">Co-op with <em>yourself</em></h2>
+    <p>You drive one cat at a time and swap with <kbd>Tab</kbd>. They are good at completely different things, and the puzzles need both.</p>
+  </header>
+
+  <div class="duo">
+    <article class="card cat-card barnaby">
+      <div class="portrait" aria-hidden="true">
+        <svg viewBox="-150 -190 320 200"><use href="#sym-barnaby" x="-150" y="-190" width="320" height="200"/></svg>
+      </div>
+      <p class="role">The Chonk</p>
+      <h3>Barnaby</h3>
+      <p>A fat, velvety orange tabby running on one shared braincell. He moves with real momentum and a lot of squash-and-stretch, and he can't jump high. He doesn't need to.</p>
+      <ul class="chips">
+        <li><kbd>E</kbd><div><strong>Tummy Slam</strong><span>Shatters cracked tiles and fires spoon catapults.</span></div></li>
+        <li><kbd>Q</kbd><div><strong>Purr-Quake</strong><span>Hold to vibrate things off high shelves.</span></div></li>
+        <li><kbd>F</kbd><div><strong>Loaf Mode</strong><span>Become an immovable step-stool and pressure-plate anchor.</span></div></li>
+      </ul>
+      <p class="aside">When you're not driving, he naps in sunbeams.</p>
+    </article>
+
+    <article class="card cat-card jessie">
+      <div class="portrait" aria-hidden="true">
+        <svg viewBox="-70 -70 140 74">
+          <use href="#sym-jessie" x="-66" y="-70" width="80" height="74" color="#b9a6e8" opacity=".35"/>
+          <use href="#sym-jessie" x="-46" y="-70" width="80" height="74" color="#b9a6e8" opacity=".6"/>
+          <use href="#sym-jessie" x="-14" y="-70" width="80" height="74" color="#a9b6cf"/>
+        </svg>
+      </div>
+      <p class="role">The Tardy One</p>
+      <h3>Jessie</h3>
+      <p>A miniature dilute blue-gray cat who is perpetually running late and exists slightly out of sync with time. Tiny hops, quick wall-scrambles, and one very good trick.</p>
+      <ul class="chips">
+        <li><kbd>E</kbd><div><strong>Tardy Rewind</strong><span>Snap back to the lavender ghost trailing 2 seconds behind her, keeping every lever, key and treat she touched.</span></div></li>
+        <li><kbd>F</kbd><div><strong>Pull</strong><span>Yank levers and cords.</span></div></li>
+        <li><kbd>Space</kbd><div><strong>Wall-scramble</strong><span>Hold jump against a wall to scrabble up it.</span></div></li>
+      </ul>
+      <p class="aside">When idle, she checks an imaginary wristwatch.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CONTROLS ============ -->
+<section class="section" id="controls" aria-labelledby="controls-h">
+  <header class="section-head">
+    <p class="kicker">How it plays</p>
+    <h2 id="controls-h">A few keys, <em>two cats</em></h2>
+    <p>A puzzle platformer where the trick is being in two places at once. Park Barnaby as a loaf, swap, send Jessie up, rewind her back down. Try the keys here; they light up.</p>
+  </header>
+
+  <div class="controls">
+    <div class="keys card">
+      <dl>
+        <div><dt><span class="keygrid"><kbd data-key="w">W</kbd><kbd data-key="a">A</kbd><kbd data-key="s">S</kbd><kbd data-key="d">D</kbd></span><span class="or">or arrows</span></dt><dd>Move</dd></div>
+        <div><dt><kbd class="wide" data-key=" ">Space</kbd></dt><dd>Jump <small>(hold against a wall to scramble, as Jessie)</small></dd></div>
+        <div><dt><kbd class="mid" data-key="tab">Tab</kbd></dt><dd>Swap cats</dd></div>
+        <div><dt><kbd data-key="e">E</kbd></dt><dd>Tummy Slam <i>/</i> Tardy Rewind</dd></div>
+        <div><dt><kbd data-key="q">Q</kbd></dt><dd>Purr-Quake <small>(hold, as Barnaby)</small></dd></div>
+        <div><dt><kbd data-key="f">F</kbd></dt><dd>Loaf Mode <i>/</i> pull levers &amp; cords</dd></div>
+        <div><dt><kbd data-key="m">M</kbd> <kbd data-key="p">P</kbd></dt><dd>Mute <i>/</i> Pause</dd></div>
+      </dl>
+    </div>
+
+    <figure class="shot shot-title tilt-r">
+      <img src="assets/shot-title.png" width="1280" height="720" alt="The title screen of Chrono-Chonks &amp; The Tardy Jessie." loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing')">
+      <div class="shot-fallback" aria-hidden="true"><img src="assets/logo.svg" width="120" height="120" alt=""></div>
+      <figcaption>Hand-painted look, zero painted assets: every model, texture and sound is generated in code with Three.js and Web Audio.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ROOMS ============ -->
+<section class="section" id="rooms" aria-labelledby="rooms-h">
+  <header class="section-head">
+    <p class="kicker">The heist route</p>
+    <h2 id="rooms-h">Three rooms, <em>straight up</em></h2>
+    <p>Three connected vertical rooms, joined by dumbwaiter lifts. Everything is cat-scale enormous.</p>
+  </header>
+
+  <ol class="rooms">
+    <li class="card room r1">
+      <figure class="shot">
+        <img src="assets/shot-room1.png" width="1280" height="720" alt="Barnaby and Jessie in the Sunbeam Carpet Canyon." loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing')">
+        <div class="shot-fallback" aria-hidden="true"><span>I</span></div>
+      </figure>
+      <p class="room-no">Room one</p>
+      <h3>The Sunbeam Carpet Canyon</h3>
+      <p>The heist starts down on the carpet, among towering furniture and sunbeams that are dangerously nappable.</p>
+    </li>
+    <li class="card room r2">
+      <figure class="shot">
+        <img src="assets/shot-room2.png" width="1280" height="720" alt="The Countertop Archipelago, with a spoon catapult and a chandelier over the sink." loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing')">
+        <div class="shot-fallback" aria-hidden="true"><span>II</span></div>
+      </figure>
+      <p class="room-no">Room two</p>
+      <h3>The Countertop Archipelago</h3>
+      <p>Belly-flop a spoon catapult to fling Jessie up to the spice shelf, drop her onto the chandelier, then rewind her back, all above a sudsy sink.</p>
+    </li>
+    <li class="card room r3">
+      <figure class="shot">
+        <img src="assets/shot-room3.png" width="1280" height="720" alt="The Grandfather Clockwork Canopy, high among the gears." loading="lazy" decoding="async" onerror="this.closest('figure').classList.add('is-missing')">
+        <div class="shot-fallback" aria-hidden="true"><span>III</span></div>
+      </figure>
+      <p class="room-no">Room three</p>
+      <h3>The Grandfather Clockwork Canopy</h3>
+      <p>Twin chime buttons that must ring together. You have two cats, one ghost, and not much time.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ COLLECTIBLES ============ -->
+<section class="section" id="collectibles" aria-labelledby="coll-h">
+  <header class="section-head">
+    <p class="kicker">Shiny things</p>
+    <h2 id="coll-h">Worth the <em>detour</em></h2>
+  </header>
+  <div class="collect">
+    <article class="card coll sun">
+      <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+        <g class="spin" stroke="#f29a3e" stroke-width="7" stroke-linecap="round">
+          <path d="M60 8v16M60 96v16M8 60h16M96 60h16M23 23l11 11M86 86l11 11M97 23L86 34M34 86L23 97"/>
+        </g>
+        <circle cx="60" cy="60" r="26" fill="#ffd166" stroke="#3a2740" stroke-width="4"/>
+        <path d="M49 58 q5 5 10 0 M62 58 q5 5 10 0" fill="none" stroke="#3a2740" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h3>Golden Sunbeams</h3>
+        <p>Each one makes Barnaby fluffier and heavier: bigger slams, faster Purr-Quakes. More cat, more consequences.</p>
+      </div>
+    </article>
+    <article class="card coll sec">
+      <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+        <path d="M60 14 A46 46 0 1 0 106 60" fill="none" stroke="#b9a6e8" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 15"/>
+        <circle cx="60" cy="60" r="30" fill="#efe9fb" stroke="#3a2740" stroke-width="4"/>
+        <g class="spin-back"><path d="M60 60 V38" stroke="#3a2740" stroke-width="4" stroke-linecap="round"/></g>
+        <path d="M60 60 H74" stroke="#3a2740" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="60" cy="60" r="4" fill="#6a4fb3"/>
+        <path d="M92 16 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3 Z" fill="#b9a6e8" stroke="#3a2740" stroke-width="2.500" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h3>Lost Seconds</h3>
+        <p>Each one lengthens Jessie's rewind window, so her ghost trails further behind.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ SOUND ============ -->
+<section class="section sound" id="sound" aria-labelledby="sound-h">
+  <div class="sound-inner">
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <header class="section-head">
+      <p class="kicker">Sound</p>
+      <h2 id="sound-h">Every note is <em>synthesized</em></h2>
+      <p>There isn't a single audio file in the game. It's all Web Audio, made up on the spot.</p>
+    </header>
+    <ul class="sounds">
+      <li><b>Purrs</b> Deep and resonant.</li>
+      <li><b>Thuds</b> Comically hollow, whenever Barnaby lands.</li>
+      <li><b>Mews</b> Tiny. High-pitched. Urgent.</li>
+      <li><b>Chimes</b> Crystalline, for every rewind.</li>
+      <li class="wide"><b>The score</b> A marimba and kalimba tune that speeds up as 6:00 approaches.</li>
+    </ul>
+    <p class="spoiler">And if you make it in time: two cats, one giant bowl of salmon kibble.</p>
+  </div>
+</section>
+
+<!-- ============ RUN ============ -->
+<section class="section" id="run" aria-labelledby="run-h">
+  <header class="section-head">
+    <p class="kicker">Run it yourself</p>
+    <h2 id="run-h">No build step. <em>Really.</em></h2>
+    <p>It's a static site. Clone it, serve the folder, open the game.</p>
+  </header>
+  <div class="code card">
+    <button type="button" class="copy" data-copy-target="run-code">Copy</button>
+<pre id="run-code" tabindex="0"><code><span class="c"># get the code</span>
+git clone https://github.com/bsommers/chrono-chonks.git
+cd chrono-chonks
+
+<span class="c"># serve it (either one)</span>
+npm start
+python3 -m http.server 8080
+
+<span class="c"># then open</span>
+http://localhost:8080/play/</code></pre>
+  </div>
+  <div class="cta-row center">
+    <a class="play-btn" href="play/">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.900l12.500-7.500a1 1 0 0 0 0-1.800L8.500 3.600A1 1 0 0 0 7 4.500Z" fill="currentColor"/></svg>
+      <span>Or just play it</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <img src="assets/logo.svg" width="72" height="72" alt="">
+  <p><strong>Chrono-Chonks &amp; The Tardy Jessie</strong> is an original game, built with Three.js.</p>
+  <p>
+    <a href="https://github.com/bsommers/chrono-chonks">Source on GitHub</a>
+    <span aria-hidden="true">&middot;</span>
+    <a href="https://github.com/bsommers/chrono-chonks/blob/main/LICENSE">Apache License 2.0</a>
+    <span aria-hidden="true">&middot;</span>
+    <a href="play/">Play</a>
+  </p>
+</footer>
+
+<script src="site/main.js" defer></script>
+</body>
+</html>

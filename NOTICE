@@ -1,0 +1,11 @@
+Chrono-Chonks & The Tardy Jessie
+Copyright 2026 Bill Sommers
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product bundles third-party software:
+
+three.js r180 (play/vendor/three.module.min.js, play/vendor/three.core.min.js)
+Copyright 2010-2025 three.js authors
+Licensed under the MIT License. The full license text is in play/vendor/THREE-LICENSE.
+https://threejs.org/

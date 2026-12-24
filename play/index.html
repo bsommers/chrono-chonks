@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrono-Chonks &amp; The Tardy Jessie</title>
+<meta name="claude:search" content="Chrono-Chonks and The Tardy Jessie is a cozy storybook 3D puzzle platformer played in the browser. You swap between Barnaby, a heavy orange cat who slams, purrs and loafs, and Jessie, a tiny gray cat who can rewind two seconds, to solve three rooms of co-op puzzles before the dinner clock strikes six. Warm hand-painted look with sunbeams and a marimba soundtrack; a two-character puzzle game with a time-rewind mechanic.">
+<meta name="description" content="A cozy storybook 3D puzzle platformer about a fat orange cat, a tiny tardy gray cat, and the ultimate treat heist.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="stage" aria-label="Game view"></canvas>
+<div id="vignette" aria-hidden="true"></div>
+
+<!-- Heads-up display -->
+<div id="hud" class="hidden">
+  <div id="clockCard" class="card">
+    <svg id="clockDial" viewBox="0 0 60 60" width="56" height="56" aria-hidden="true">
+      <circle cx="30" cy="30" r="27" fill="#fff6de" stroke="#c98a4b" stroke-width="4"/>
+      <line id="clockHour" x1="30" y1="30" x2="30" y2="17" stroke="#4a2f3a" stroke-width="4" stroke-linecap="round"/>
+      <line id="clockMinute" x1="30" y1="30" x2="30" y2="9" stroke="#4a2f3a" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="30" cy="30" r="3" fill="#4a2f3a"/>
+    </svg>
+    <div>
+      <div id="clockText">5:00 PM</div>
+      <div id="clockSub">Dinner strikes at 6:00</div>
+    </div>
+  </div>
+
+  <div id="objective" class="card"></div>
+
+  <div id="counters" class="card">
+    <div class="counter" title="Golden Sunbeams make Barnaby fluffier and heavier">
+      <span class="gem sun"></span><span id="sunCount">0</span><span class="of">/<span id="sunTotal">0</span></span>
+    </div>
+    <div class="counter" title="Lost Seconds lengthen Jessie's rewind">
+      <span class="gem sec"></span><span id="secCount">0</span><span class="of">/<span id="secTotal">0</span></span>
+    </div>
+    <div id="rewindWindow">Rewind 2.0s</div>
+  </div>
+
+  <div id="catCard" class="card">
+    <div id="catName">Barnaby</div>
+    <div id="catKeys"></div>
+    <div class="swapHint"><kbd>Tab</kbd> swap cats</div>
+  </div>
+
+  <div id="toast" class="card hidden"></div>
+  <div id="banner" class="hidden"></div>
+  <button id="muteButton" class="card" type="button" aria-label="Mute sound">♪</button>
+</div>
+
+<!-- Title screen -->
+<div id="title" class="overlay">
+  <div class="panel titlePanel">
+    <p class="kicker">A cozy treat heist in three rooms</p>
+    <h1><span class="chonk">Chrono-Chonks</span><span class="amp">&amp;</span><span class="tardy">The Tardy Jessie</span></h1>
+    <p class="blurb">One very round cat. One very late cat. One Grandfather Clock of Dinner about to strike six.</p>
+    <button id="startButton" class="bigButton" type="button">Start the heist</button>
+    <div class="controlsGrid">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</div>
+      <div><kbd>Space</kbd> hop</div>
+      <div><kbd>Tab</kbd> swap cats</div>
+      <div><kbd>E</kbd> <kbd>Q</kbd> <kbd>F</kbd> abilities</div>
+      <div><kbd>P</kbd> pause</div>
+      <div><kbd>M</kbd> mute</div>
+    </div>
+    <p class="loading" id="loadingText">Warming up the sunbeams…</p>
+  </div>
+</div>
+
+<!-- Pause -->
+<div id="pause" class="overlay hidden">
+  <div class="panel">
+    <h2>Paused for a quick nap</h2>
+    <div class="twoCats">
+      <div>
+        <h3 class="chonk">Barnaby</h3>
+        <ul>
+          <li><kbd>E</kbd> Tummy Slam — shatters cracked tiles, fires spoon catapults</li>
+          <li><kbd>Q</kbd> hold: Purr-Quake — shakes things off high shelves</li>
+          <li><kbd>F</kbd> Loaf Mode — immovable step-stool and plate anchor</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="tardy">Jessie</h3>
+        <ul>
+          <li><kbd>E</kbd> Tardy Rewind — snap back to your lavender ghost</li>
+          <li><kbd>F</kbd> pull levers and cords</li>
+          <li><kbd>Space</kbd> hold against a wall to scramble up</li>
+          <li><kbd>Q</kbd> tiny mew</li>
+        </ul>
+      </div>
+    </div>
+    <button id="resumeButton" class="bigButton" type="button">Back to the heist</button>
+  </div>
+</div>
+
+<!-- Dinner bell (out of time) -->
+<div id="fail" class="overlay hidden">
+  <div class="panel">
+    <h2>BONG. It is 6:00.</h2>
+    <p class="blurb">Dinner has been served: the diet kibble. The salmon stays in its tower… for now.</p>
+    <button id="retryButton" class="bigButton" type="button">Try the heist again</button>
+    <button id="cozyButton" class="ghostButton" type="button">Keep going without the clock</button>
+  </div>
+</div>
+
+<!-- Victory -->
+<div id="victory" class="overlay hidden clear">
+  <div class="panel victoryPanel">
+    <p class="kicker">Heist complete</p>
+    <h2>Salmon kibble for two</h2>
+    <p class="blurb" id="victoryText"></p>
+    <button id="againButton" class="bigButton" type="button">Play again</button>
+  </div>
+</div>
+
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

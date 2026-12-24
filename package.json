@@ -1,0 +1,12 @@
+{
+  "name": "chrono-chonks",
+  "version": "1.0.0",
+  "description": "Chrono-Chonks & The Tardy Jessie — a cozy storybook 3D co-op-with-yourself puzzle platformer for the browser.",
+  "type": "module",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node tests/walkthrough.mjs"
+  }
+}

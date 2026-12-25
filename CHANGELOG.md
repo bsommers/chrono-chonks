@@ -4,6 +4,28 @@ All notable changes to this project are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The first gate is easier. Barnaby now stays on a pressure plate by himself when you swap to
+  Jessie, so loafing first is no longer required (it still works). The cracked tile accepts a
+  Tummy Slam from further away, the plate and lever reach are larger, and the room 1 hints say
+  what to do in order. Stepping Barnaby off the plate now shows a hint that the gate cannot be
+  outrun and Jessie should go through instead.
+
+### Fixed
+
+- Music now stops on the pause and fail screens and restarts on resume or when you keep going
+  without the clock.
+- The title theme is now heard: it starts on the first key or pointer press on the title screen.
+- The walkthrough test no longer assumes macOS. The Metal graphics flag is passed on macOS only,
+  and a global Playwright is found through `npm root -g` instead of fixed Homebrew paths.
+
+### Added
+
+- Four walkthrough checks for the music state (title, start, pause, fail), 43 in total.
+
 ## [1.0.0] - 2026-12-24
 
 Initial release.

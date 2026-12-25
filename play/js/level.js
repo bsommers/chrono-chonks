@@ -219,7 +219,7 @@ export function buildLevel(G) {
     prop(new THREE.CylinderGeometry(0.06, 0.06, 0.8, 8), M.cream, 0, 0.4, 0, { parent: arm });
     prop(new THREE.SphereGeometry(0.17, 12, 10), M.red, 0, 0.85, 0, { parent: arm });
     const it = {
-      x, y, z, r: 1.5, used: false, prompt: 'F — pull',
+      x, y, z, r: 1.9, used: false, prompt: 'F — pull',
       enabled: () => !it.used,
       use() { it.used = true; audio.lever(); onPull(); },
     };
@@ -337,7 +337,7 @@ export function buildLevel(G) {
     prop(new THREE.BoxGeometry(len, 0.02, 0.06), toon('#6b4636'), cx, 0.262, cz, { parent: cracks, rot: [0, rot, 0], cast: false });
   }
   const plate1 = prop(new THREE.CylinderGeometry(1.0, 1.0, 0.1, 24), M.brass, -12.8, 0.03, 0, { cast: false, receive: true });
-  const plate1Zone = { x0: -13.9, x1: -11.7, z0: -1.1, z1: 1.1 };
+  const plate1Zone = { x0: -14.1, x1: -11.5, z0: -1.3, z1: 1.3 };
 
   // The Great Wall of Overdue Library Books (5.2 tall: too high for Jessie even from Barnaby's back).
   for (const [z0, z1] of [[-5, -1.6], [1.6, 5]]) {
@@ -352,7 +352,7 @@ export function buildLevel(G) {
   lever(-6.4, 0, -3.4, () => {
     P.gate1Locked = true;
     audio.success();
-    G.toast('Click! The book-gate is locked open. Un-loaf Barnaby (F) and waddle through.');
+    G.toast(G.barn.loaf ? 'Click! The book-gate is locked open. Un-loaf Barnaby (F) and waddle through.' : 'Click! The book-gate is locked open. Bring Barnaby through.');
   });
 
   // A cushion teetering on a shelf; Purr-Quake brings it down as a step up to the rug plateau.
@@ -615,7 +615,7 @@ export function buildLevel(G) {
   // ------------------------------------------------------- floating hint signs
   sign('WASD to move · Space to hop\nTab swaps cats', -15.5, 3.3, -2.5, () => !P.tileBroken);
   sign('Barnaby: press E to Tummy Slam\nthe cracked tile', -12.8, 2.3, 1.6, () => !P.tileBroken);
-  sign('Barnaby: F to Loaf on the plate.\nIt holds the book-gate open!', -12.8, 2.4, 1.6, () => P.tileBroken && !P.gate1Locked);
+  sign('Park Barnaby on the brass plate:\nit holds the book-gate open.\nThen Tab to Jessie and run through!', -12.8, 2.4, 1.6, () => P.tileBroken && !P.gate1Locked);
   sign('Jessie: F pulls levers', -6.4, 1.9, -3.4, () => !P.gate1Locked);
   sign('Barnaby: hold Q to Purr-Quake\nthat cushion off its shelf', 0.2, 2.6, -1.5, () => !P.cushionDown);
   sign('Jessie sits in the spoon bowl.\nBarnaby slams the handle (E)!', 8, 4.4, -3.2, () => !P.lift1Powered);
@@ -641,11 +641,11 @@ export function buildLevel(G) {
       const shard = prop(new THREE.BoxGeometry(s, 0.12, s * 0.8), M.tile, -12.8 + (rand() - 0.5) * 2, 0.3, (rand() - 0.5) * 2);
       L.shards.push({ mesh: shard, vx: (rand() - 0.5) * 7, vy: 3 + rand() * 5, vz: (rand() - 0.5) * 7, spin: rand() * 8, life: 1.6 });
     }
-    G.toast('CRUNCH. A brass plate! Loaf on it (F) to hold the book-gate open.');
+    G.toast('CRUNCH. A brass plate! Leave Barnaby sitting on it, then Tab to Jessie.');
   }
 
   L.onSlam = function (barn) {
-    if (!P.tileBroken && barn.x > tile.x0 - 0.3 && barn.x < tile.x1 + 0.3 && barn.z > tile.z0 - 0.3 && barn.z < tile.z1 + 0.3 && barn.y < 1) shatterTile();
+    if (!P.tileBroken && barn.x > tile.x0 - 0.9 && barn.x < tile.x1 + 0.9 && barn.z > tile.z0 - 0.9 && barn.z < tile.z1 + 0.9 && barn.y < 1) shatterTile();
     for (const c of L.catapults) {
       if (Math.abs(barn.y - c.y) > 0.6 || !inBox(barn, c.handleZone)) continue;
       c.kick = 1;
@@ -676,6 +676,14 @@ export function buildLevel(G) {
     return false;
   };
 
+  // Barnaby knows a plate when he is sitting on one: left alone on a plate that is still needed, he
+  // stays put instead of following Jessie or wandering off to nap.
+  L.barnWantsStay = function (barn) {
+    if (P.plate1 && !P.gate1Locked) return true;
+    if (P.heavyPlate && !P.dinnerOpen) return true;
+    return false;
+  };
+
   L.nearestInteractable = function (cat) {
     let best = null, bestD = 1e9;
     for (const it of L.interactables) {
@@ -689,7 +697,7 @@ export function buildLevel(G) {
   L.objective = function (room) {
     if (room === 0) {
       if (!P.tileBroken) return 'Barnaby: Tummy Slam (E) the cracked tile';
-      if (!P.gate1Locked) return 'Loaf Barnaby (F) on the brass plate, then send Jessie through the book-gate to its lever';
+      if (!P.gate1Locked) return 'Leave Barnaby on the brass plate, Tab to Jessie, run through the book-gate and pull its lever (F)';
       if (!P.cushionDown) return 'Barnaby: hold Q under the shelf to Purr-Quake the cushion down';
       if (!P.lift1Powered) return 'Seat Jessie in the spoon bowl, then slam the handle with Barnaby to fling her up to the bookcase lever';
       return 'Ride the dumbwaiter up together';
@@ -802,7 +810,12 @@ export function buildLevel(G) {
     const barn = G.barn, jess = G.jess;
 
     // Room 1: plate under the broken tile.
+    const wasOnPlate = P.plate1;
     P.plate1 = P.tileBroken && barn.grounded && barn.y < 0.2 && inBox(barn, plate1Zone);
+    // The gate is not meant to be outrun: say so the moment a player-driven Barnaby tries.
+    if (wasOnPlate && !P.plate1 && !P.gate1Locked && G.active === 'barnaby' && G.state === 'play') {
+      G.toast('The gate shuts the moment Barnaby leaves the plate. He can\'t outrun it! Leave him on the plate, press Tab, and send Jessie through to the lever.', 7);
+    }
 
     // Purr-Quake.
     for (const q of L.quakeTargets) {

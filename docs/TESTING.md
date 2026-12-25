@@ -34,8 +34,8 @@ All checks passed
 - **Playwright.** It is not listed in `package.json`, so the test looks for it in this order:
   1. a local `playwright` package,
   2. a local `playwright-core` package,
-  3. the copy bundled with a globally installed `@playwright/cli` under
-     `/opt/homebrew/lib/node_modules` or `/usr/local/lib/node_modules`.
+  3. a globally installed `playwright`, or the copy bundled with a globally installed
+     `@playwright/cli`, found by asking `npm root -g`.
 
   The simplest setup is `npm install --no-save playwright` in the repository root.
 - **A browser.** The test first tries Playwright's own Chromium
@@ -93,63 +93,74 @@ Before the scripted run, the test sends actual key events through Playwright (ho
 press Tab, press P) and checks that Barnaby moved, hopped, the cats swapped, and the pause screen
 opened and closed. This covers the `keydown` handling that `G.sim` bypasses.
 
+The same section checks the music state through `G.audio.isMusicOn()` and `G.audio.getMood()`: a
+key press on the title screen starts the title theme, Start switches to the room 1 theme, and the
+music stops on the pause and fail screens and restarts on resume and in cozy mode. To reach the fail
+screen the test pushes the heist clock past 6:00, picks "keep going without the clock", then puts
+the clock back so the rest of the route is timed as usual. These checks read the game's music state;
+they do not listen to the output.
+
 ## What it asserts
 
-39 checks in total.
+43 checks in total.
 
-**Input (2)**
+**Music and input (6)**
 
-1. Real keyboard: D moves, Space hops, Tab swaps
-2. Real keyboard: P pauses and resumes
+1. Title: the first key press starts the title theme
+2. Start: music switches to the room 1 theme
+3. Real keyboard: D moves, Space hops, Tab swaps
+4. Real keyboard: P pauses and resumes
+5. Pause: music stops, and restarts on resume
+6. Fail: music stops, and restarts in cozy mode
 
 **Room 1: The Sunbeam Carpet Canyon (17)**
 
-3. Cats start on the floor
-4. GATE: Jessie cannot scramble the book wall
-5. The plate does nothing while the tile is intact
-6. Tummy Slam shatters the cracked tile
-7. Barnaby on the brass plate opens the book-gate
-8. The gate closes again if he walks off (no solo sneaking through)
-9. Loaf Mode anchors the plate while Jessie goes through
-10. GATE: Jessie cannot scramble the book wall even from loafed Barnaby
-11. Jessie pulls the lever: the gate locks open
-12. GATE: Barnaby cannot hop the plateau without the cushion
-13. Purr-Quake drops the cushion
-14. Barnaby climbs the cushion, then the plateau
-15. A slam with an empty spoon launches nobody
-16. Jessie waits in the spoon bowl when you swap away
-17. The spoon catapult flings Jessie onto the bookcase
-18. The bookcase lever powers the dumbwaiter
-19. The dumbwaiter carries both cats to room 2
+7. Cats start on the floor
+8. GATE: Jessie cannot scramble the book wall
+9. The plate does nothing while the tile is intact
+10. Tummy Slam shatters the cracked tile
+11. Barnaby on the brass plate opens the book-gate
+12. The gate closes again if he walks off (no solo sneaking through)
+13. Barnaby stays on the plate by himself while Jessie goes through
+14. GATE: Jessie cannot scramble the book wall even from loafed Barnaby
+15. Jessie pulls the lever: the gate locks open
+16. GATE: Barnaby cannot hop the plateau without the cushion
+17. Purr-Quake drops the cushion
+18. Barnaby climbs the cushion, then the plateau
+19. A slam with an empty spoon launches nobody
+20. Jessie waits in the spoon bowl when you swap away
+21. The spoon catapult flings Jessie onto the bookcase
+22. The bookcase lever powers the dumbwaiter
+23. The dumbwaiter carries both cats to room 2
 
 **Room 2: The Countertop Archipelago (12)**
 
-20. Falling in the sink respawns on dry land
-21. Barnaby reaches the cutting-board island
-22. GATE: Barnaby cannot island-hop the sponge (it only holds a tiny cat)
-23. The second catapult flings Jessie to the spice shelf
-24. GATE: the cord without a rewind does not latch (the chandelier swings back)
-25. GATE: a sink dunk after the cord does not respawn Jessie on the paw button
-26. GATE: Jessie cannot climb back to the shelf from the chandelier
-27. Relaunch, then paw button, chandelier, cord and Tardy Rewind latches it
-28. The dish-rack bridge rises and Barnaby crosses the sink
-29. Lift 2 stays off without the wind-up key
-30. Purr-Quake drops the key; Barnaby grabs it
-31. The west dumbwaiter carries both cats to room 3
+24. Falling in the sink respawns on dry land
+25. Barnaby reaches the cutting-board island
+26. GATE: Barnaby cannot island-hop the sponge (it only holds a tiny cat)
+27. The second catapult flings Jessie to the spice shelf
+28. GATE: the cord without a rewind does not latch (the chandelier swings back)
+29. GATE: a sink dunk after the cord does not respawn Jessie on the paw button
+30. GATE: Jessie cannot climb back to the shelf from the chandelier
+31. Relaunch, then paw button, chandelier, cord and Tardy Rewind latches it
+32. The dish-rack bridge rises and Barnaby crosses the sink
+33. Lift 2 stays off without the wind-up key
+34. Purr-Quake drops the key; Barnaby grabs it
+35. The west dumbwaiter carries both cats to room 3
 
 **Room 3: The Grandfather Clockwork Canopy (7)**
 
-32. GATE: Jessie cannot scramble the brass ledge alone
-33. Loaf-Barnaby is a step: Jessie scrambles up to the lever
-34. Barnaby waddles through and anchors the heavy plate
-35. GATE: the chimes cannot be rung together on foot
-36. Ring one, dash, ring the other, Tardy Rewind: the Dinner Gate opens
-37. Victory: both cats at the salmon kibble
-38. The victory panel is shown
+36. GATE: Jessie cannot scramble the brass ledge alone
+37. Loaf-Barnaby is a step: Jessie scrambles up to the lever
+38. Barnaby waddles through and anchors the heavy plate
+39. GATE: the chimes cannot be rung together on foot
+40. Ring one, dash, ring the other, Tardy Rewind: the Dinner Gate opens
+41. Victory: both cats at the salmon kibble
+42. The victory panel is shown
 
 **Whole run (1)**
 
-39. No console errors, page errors or failed requests (failed requests to Google Fonts are
+43. No console errors, page errors or failed requests (failed requests to Google Fonts are
     ignored)
 
 Checks labelled **GATE** are negative tests. Each one tries a specific shortcut and asserts that it
@@ -216,14 +227,13 @@ Put anything the test should be able to observe in the fixed-step code (`tick`, 
 - **Most input is injected.** Apart from the two keyboard checks, input goes straight into the
   simulation. Per-key details such as the E, Q and F bindings are not exercised through real key
   events.
-- **The clock, fail screen and cozy mode are not tested.** The bot finishes long before 6:00.
+- **The clock is only tested by forcing it.** The fail screen and cozy mode are reached by setting
+  the clock past 6:00, not by playing for 12 minutes.
 - **One browser, one size.** The run uses Chrome at 1280×720. Other browsers and narrow windows
   are not covered.
-- **Launch flags assume macOS.** The browser is started with `--use-angle=metal`, which selects
-  the Metal graphics backend. On Linux or Windows you may need to change or remove that flag in
-  `launchOptions` near the top of the test.
-- **The global Playwright fallback paths are Homebrew and `/usr/local` locations.** Elsewhere,
-  install Playwright locally.
+- **Only macOS has been run.** `--use-angle=metal` is passed on macOS only, and Linux and Windows
+  use Chromium's default graphics backend, but the test has not been run on either. A machine
+  without a GPU may report a lower frame rate.
 
 ## Manual checks worth doing
 

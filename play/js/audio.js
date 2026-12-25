@@ -1126,6 +1126,8 @@ export function createAudio() {
     init: safe(init, false),
     setMuted: safe(setMuted),
     isMuted: safe(isMuted, false),
+    isMusicOn: safe(() => musicWanted, false),
+    getMood: safe(() => pendingMood || mood, 'room1'),
 
     purrStart: safe(() => purrLayer.start()),
     purrStop: safe(() => purrLayer.stop()),

@@ -403,6 +403,7 @@ function aiInput(cat, leader, dt) {
 
   if (cat === barn) {
     if (cat.loaf) return inp;
+    if (L.barnWantsStay(cat)) { cat.napping = false; return inp; }
     if (cat.napping) {
       if (d > 9 && sameLevel) cat.napping = false; else return inp;
     }
@@ -548,6 +549,7 @@ window.addEventListener('keydown', (ev) => {
   if (ev.repeat) return;
   keys[ev.code] = true;
   if (G.state === 'title' && (ev.code === 'Enter' || ev.code === 'Space')) { startGame(); return; }
+  if (G.state === 'title') titleMusic();
   if (ev.code === 'KeyM') toggleMute();
   if (ev.code === 'KeyP' || ev.code === 'Escape') togglePause();
   if (G.state !== 'play') return;
@@ -684,10 +686,12 @@ function togglePause() {
     G.state = 'pause';
     $('pause').classList.remove('hidden');
     audio.purrStop(); audio.quakeRumble(false);
+    audio.stopMusic();
     purrOn = false;
   } else if (G.state === 'pause') {
     G.state = 'play';
     $('pause').classList.add('hidden');
+    audio.startMusic();
   }
 }
 
@@ -695,13 +699,29 @@ function failHeist() {
   G.state = 'fail';
   audio.gong();
   audio.purrStop(); audio.quakeRumble(false);
+  audio.stopMusic();
   purrOn = false;
   $('fail').classList.remove('hidden');
 }
 
+// Browsers keep audio locked until a gesture, so the title theme starts on the first key or
+// pointer press on the title screen (anything other than the press that starts the game).
+function titleMusic() {
+  if (G.state !== 'title' || audio.isMusicOn()) return;
+  audio.init();
+  audio.setMood('title');
+  audio.startMusic();
+}
+window.addEventListener('pointerdown', (ev) => {
+  if (ev.target.closest && ev.target.closest('#startButton')) return;
+  titleMusic();
+});
+
 function startGame() {
   if (G.state !== 'title' || !L) return;
   audio.init();
+  // Stop first so the room theme starts at once instead of waiting for the title theme's bar line.
+  audio.stopMusic();
   audio.setMood('room1');
   audio.startMusic();
   G.state = 'play';
@@ -721,6 +741,7 @@ $('cozyButton').addEventListener('click', () => {
   G.cozy = true;
   G.state = 'play';
   $('fail').classList.add('hidden');
+  audio.startMusic();
 });
 
 // -------------------------------------------------------------------- camera

@@ -359,7 +359,7 @@ Room 1, The Sunbeam Carpet Canyon:
 flowchart TD
   A["Barnaby: Tummy Slam the cracked tile"] --> B["tileBroken<br/>brass plate uncovered"]
   B --> C["Barnaby stands on the plate<br/>plate1: book-gate opens"]
-  C --> D["Barnaby: Loaf Mode<br/>stays on the plate after a swap"]
+  C --> D["Barnaby stays on the plate<br/>after a swap (loafing optional)"]
   D --> E["Jessie walks through the gate"]
   E --> F["Jessie pulls the lever<br/>gate1Locked"]
   F --> G["Barnaby walks through"]
@@ -398,7 +398,7 @@ flowchart TD
   B --> C["Jessie wall-scrambles onto the ledge"]
   C --> D["Jessie pulls the ledge lever<br/>gate3Open"]
   D --> E["Barnaby walks through the piston gap"]
-  E --> F["Barnaby loafs on the heavy plate<br/>heavyPlate: chimes wake"]
+  E --> F["Barnaby stands on the heavy plate<br/>heavyPlate: chimes wake"]
   F --> G["Jessie rings the first chime"]
   G --> H["Jessie dashes to the second chime"]
   H --> I["Tardy Rewind while the ghost<br/>is on the first chime"]
@@ -460,8 +460,10 @@ clock, so timing does not depend on frame rate.
   on a chord tone near where the last bar ended.
 - **Moods.** `room1`, `room2`, `room3` and `victory` are set by the game (`G.enterRoom`,
   `G.victory`). A mood change waits for the next bar line. Room 3 uses a minor-tinged progression
-  and scale and adds a clockwork tick-tock. A `title` mood is defined as well, but the game starts
-  audio only when you press Start, so it is not heard.
+  and scale and adds a clockwork tick-tock. The `title` mood plays on the title screen from the
+  first key or pointer press (browsers keep audio locked until a gesture); pressing Start stops it
+  so the room 1 theme begins at once. Music stops on the pause and fail screens and restarts on
+  resume or when cozy mode is chosen.
 - **Urgency layer.** Above 0.8 urgency a soft ticking joins on the even sixteenths. Separately, the
   game plays a `tick` effect every second once the clock passes 90%.
 - If the tab was throttled and the scheduler fell more than 0.25 s behind, it skips ahead instead

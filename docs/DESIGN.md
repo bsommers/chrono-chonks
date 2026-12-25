@@ -58,9 +58,12 @@ The companion AI (`aiInput` in `game.js`) is deliberately limited. It follows on
 small obstacles, refuses to walk off edges, and never uses an ability. Two rules matter most for
 puzzles:
 
-- **Loaf Mode pins Barnaby.** A loafed Barnaby ignores the follow behavior entirely. This is the
-  real reason Loaf Mode works as a "pressure-plate anchor": plates only care that he is standing on
-  them, and without loafing he would get up and follow Jessie as soon as she was 3.6 units away.
+- **Loaf Mode pins Barnaby.** A loafed Barnaby ignores the follow behavior entirely.
+- **Barnaby holds plates by himself.** Plates only care that he is standing on them. When he is
+  left on a plate that is still needed (the room 1 plate until the gate is locked, the heavy plate
+  until the Dinner Gate opens), `L.barnWantsStay` keeps him there instead of following Jessie.
+  Loafing on a plate is therefore optional. This was added after the first gate proved too hard:
+  players who swapped without loafing had the gate close as Jessie reached it.
 - **Jessie waits where a puzzle needs her.** `L.wantsStay` keeps her still in a spoon bowl, on the
   paw button and on the chandelier.
 
@@ -99,7 +102,7 @@ steps. Tardy Rewind is not needed here.
 
 | Puzzle | Barnaby does | Jessie does | What stops a solo solution |
 | --- | --- | --- | --- |
-| Cracked tile and book-gate | Slams the tile, stands on the plate, loafs | Runs through the gap and pulls the lever | The gate re-closes in about 0.25 s once he leaves the plate, and the plate is more than 2.5 units from the gate. Jessie cannot climb the 5.2-high book wall, even from Barnaby's back. Barnaby cannot pull levers. |
+| Cracked tile and book-gate | Slams the tile, stays on the plate | Runs through the gap and pulls the lever | The gate re-closes in about 0.25 s once he leaves the plate, and the plate is more than 2.5 units from the gate. Jessie cannot climb the 5.2-high book wall, even from Barnaby's back. Barnaby cannot pull levers. |
 | Cushion | Purr-Quakes it off the shelf | Nothing | The rug plateau is 1.4 high and his hop is 0.95. The cushion (0.7 high) splits the climb into two hops he can make. Jessie does not need it, but she needs him up there for the next step. |
 | Spoon catapult | Slams the handle | Sits in the bowl | The lever is on top of a bookcase 5.1 above the plateau. Only the catapult reaches it, and it only fires with Jessie seated and Barnaby slamming. |
 
@@ -121,7 +124,7 @@ Room 3 combines everything and asks for the rewind under mild time pressure.
 | Puzzle | Barnaby does | Jessie does | What stops a solo solution |
 | --- | --- | --- | --- |
 | Brass ledge | Loafs against it as a step | Hops on his back, scrambles up, pulls the lever | The ledge is 4.0 high and spans the whole room. Jessie alone reaches about 3.5. From his back (1.05 up) she clears it. |
-| Heavy plate | Stands on it, loafed | Nothing | The chime pads ignore Jessie unless the plate is held down, and only Barnaby counts for the plate. |
+| Heavy plate | Stands on it | Nothing | The chime pads ignore Jessie unless the plate is held down, and only Barnaby counts for the plate. |
 | Twin chimes | Holds the plate | Rings one, runs to the other, rewinds to the first | A chime stays lit for 0.9 s. The pads are 10 units apart, at least 1.4 s for Jessie at full speed. |
 
 ## The numbers that gate the puzzles
@@ -238,7 +241,7 @@ puzzles more forgiving.
 - **Toasts** confirm each state change in words ("Click! The book-gate is locked open…") and
   explain near misses, such as stepping on the paw button while the chandelier is at rest or
   slamming an empty spoon.
-- **Order of introduction.** Room 1: slam, plate and loaf, lever, purr, catapult. Room 2: rewind.
+- **Order of introduction.** Room 1: slam, plate, lever, purr, catapult. Room 2: rewind.
   Room 3: loaf as a step, then loaf as an anchor and rewind together, a little faster.
 
 ## Related

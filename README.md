@@ -52,7 +52,7 @@ under one unit high, so ledges that Jessie skips over are walls to him.
 | --- | --- | --- |
 | <kbd>E</kbd> | Tummy Slam | A short hop followed by a fast belly-flop (press it in mid-air to slam straight down). Shatters the cracked tile and fires spoon catapults. |
 | <kbd>Q</kbd> (hold) | Purr-Quake | He stands still and purrs. After about 1.3 seconds (less once he has collected sunbeams), loose things on a nearby high shelf fall off. |
-| <kbd>F</kbd> | Loaf Mode | Toggle. He becomes an immovable loaf: a step only Jessie can stand on, and an anchor that keeps him on a pressure plate while you play as Jessie. |
+| <kbd>F</kbd> | Loaf Mode | Toggle. He becomes an immovable loaf: a step only Jessie can stand on. (He already stays on a pressure plate by himself when you swap to Jessie.) |
 
 When you are driving Jessie he follows along, and if left alone for a couple of seconds near a
 sunbeam he walks into it and naps.
@@ -142,7 +142,7 @@ node tests/walkthrough.mjs --shots     # also regenerate assets/shot-*.png
 ```
 
 `tests/walkthrough.mjs` starts its own local server, opens the game in Chrome through Playwright and
-plays all three rooms with a scripted bot. It runs 39 checks: every puzzle trigger, a set of
+plays all three rooms with a scripted bot. It runs 43 checks: every puzzle trigger, a set of
 "you must not be able to skip this" gates, real keyboard input, and the victory screen. It needs
 Playwright to be available (see [docs/TESTING.md](docs/TESTING.md)).
 

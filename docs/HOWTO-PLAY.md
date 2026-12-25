@@ -102,8 +102,8 @@ None are needed to finish. Your totals are shown at the end.
   need to end up, go and do the far-away thing, then rewind before the ghost leaves the first spot.
 - **More Lost Seconds means more slack.** A longer rewind window gives you more time between
   leaving a spot and pressing E.
-- **Loaf before you swap.** If Barnaby is standing on a pressure plate and you swap to Jessie
-  without loafing him, he will get up and follow her, and the plate will release.
+- **Barnaby holds plates for you.** If he is standing on a pressure plate that is still needed when
+  you swap to Jessie, he stays there by himself. Loafing him works too, but is not required.
 - **Slam needs a passenger.** A spoon catapult does nothing useful unless Jessie is sitting in the
   bowl end when Barnaby slams the handle end.
 - **Water is not fatal.** A cat that falls in the sink reappears on the last solid ground it stood
@@ -151,10 +151,10 @@ cat. The other end would be a fine place for a large cat to land.
    Tummy Slam it. The tile shatters and uncovers a round brass plate.
 2. Stand on the brass plate. The middle section of the book wall sinks into the floor. Step off
    and it rises again, too fast for Barnaby to get through.
-3. While on the plate, press <kbd>F</kbd> to loaf. Press <kbd>Tab</kbd> to swap to Jessie.
+3. Leave Barnaby on the plate and press <kbd>Tab</kbd> to swap to Jessie. He stays put.
 4. Run Jessie through the gap in the middle of the book wall. Just past it, toward the back wall,
    is a lever. Stand next to it and press <kbd>F</kbd>. The gate locks open for good.
-5. <kbd>Tab</kbd> back to Barnaby, press <kbd>F</kbd> to get up, and walk through.
+5. <kbd>Tab</kbd> back to Barnaby and walk through.
 6. Keep going right until you are near the shelf on the back wall with a striped cushion on it,
    just before the raised rug plateau. Hold <kbd>Q</kbd> for about a second and a half. The cushion
    wobbles, falls and lands against the back wall next to the plateau.

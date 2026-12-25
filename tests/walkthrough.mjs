@@ -5,6 +5,7 @@
 // this" gates, and the victory cutscene. Screenshots land in assets/ when --shots is passed.
 //
 // Usage: node tests/walkthrough.mjs [--shots] [--headed]
+import { execFileSync } from 'node:child_process';
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -17,11 +18,16 @@ const HEADED = process.argv.includes('--headed');
 
 async function loadPlaywright() {
   const require = createRequire(import.meta.url);
-  const candidates = ['playwright', 'playwright-core', '/opt/homebrew/lib/node_modules/@playwright/cli/node_modules/playwright', '/usr/local/lib/node_modules/@playwright/cli/node_modules/playwright'];
+  const candidates = ['playwright', 'playwright-core'];
+  // A globally installed @playwright/cli bundles Playwright too; ask npm where global packages live.
+  try {
+    const globalRoot = execFileSync('npm', ['root', '-g'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], shell: process.platform === 'win32' }).trim();
+    if (globalRoot) candidates.push(path.join(globalRoot, 'playwright'), path.join(globalRoot, '@playwright', 'cli', 'node_modules', 'playwright'));
+  } catch (err) { /* no npm on PATH: local packages only */ }
   for (const name of candidates) {
     try { return require(name); } catch (err) { /* try the next one */ }
   }
-  throw new Error('Playwright not found. Install it with: npm i -D playwright && npx playwright install chromium');
+  throw new Error('Playwright not found. Install it with: npm install --no-save playwright');
 }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
@@ -44,7 +50,10 @@ const base = `http://127.0.0.1:${server.address().port}`;
 
 const { chromium } = await loadPlaywright();
 let browser;
-const launchOptions = { headless: !HEADED, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] };
+// Metal is the macOS GPU backend; other platforms keep Chromium's own default.
+const launchArgs = ['--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'];
+if (process.platform === 'darwin') launchArgs.unshift('--use-angle=metal');
+const launchOptions = { headless: !HEADED, args: launchArgs };
 try { browser = await chromium.launch(launchOptions); } catch (err) { browser = await chromium.launch({ ...launchOptions, channel: 'chrome' }); }
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const problems = [];
@@ -67,8 +76,19 @@ async function shot(name) {
 await page.goto(base + '/play/');
 await page.waitForFunction(() => window.__game && window.__game.level && !document.getElementById('startButton').disabled, null, { timeout: 20000 });
 await shot('shot-title.png');
+const audioState = () => page.evaluate(() => ({ on: window.__game.audio.isMusicOn(), mood: window.__game.audio.getMood() }));
+{
+  const before = await audioState();
+  await page.keyboard.press('KeyA');
+  const after = await audioState();
+  check('title: first key press starts the title theme', !before.on && after.on && after.mood === 'title', JSON.stringify({ before, after }));
+}
 await page.click('#startButton');
 await page.waitForFunction(() => window.__game.state === 'play');
+{
+  const a = await audioState();
+  check('start: music switches to the room 1 theme', a.on && a.mood === 'room1', JSON.stringify(a));
+}
 
 // Real keyboard events first: movement, hop and swap must work through the actual input path.
 {
@@ -87,8 +107,18 @@ await page.waitForFunction(() => window.__game.state === 'play');
   check('real keyboard: D moves, Space hops, Tab swaps', r.x > x0 + 0.5 && hop > 0.1 && r.active === 'jessie', JSON.stringify({ x0, ...r, hop }));
   await page.keyboard.press('KeyP');
   const paused = await page.isVisible('#pause');
+  const pausedMusic = (await audioState()).on;
   await page.keyboard.press('KeyP');
   check('real keyboard: P pauses and resumes', paused && !(await page.isVisible('#pause')));
+  check('pause: music stops, and restarts on resume', !pausedMusic && (await audioState()).on);
+  // Run the clock out, then carry on in cozy mode. The clock is put back so the route is timed as usual.
+  const heist = await page.evaluate(() => { const G = window.__game, h = G.heist; G.heist = 1e6; return h; });
+  await page.waitForFunction(() => window.__game.state === 'fail');
+  const failMusic = (await audioState()).on;
+  await page.click('#cozyButton');
+  const cozy = await page.evaluate(() => ({ state: window.__game.state, cozy: window.__game.cozy }));
+  check('fail: music stops, and restarts in cozy mode', !failMusic && (await audioState()).on && cozy.state === 'play' && cozy.cozy === true, JSON.stringify({ failMusic, ...cozy }));
+  await page.evaluate((h) => { const G = window.__game; G.cozy = false; G.heist = h; }, heist);
 }
 
 // Bot helpers live in the page so they can call the simulation synchronously.
@@ -147,12 +177,12 @@ check('gate closes again if he walks off (no solo sneaking through)', await ev((
   H.nav(-12.8, 0);
   return stuck;
 }));
-check('Loaf Mode anchors the plate while Jessie goes through', await ev(() => {
+check('Barnaby stays on the plate by himself while Jessie goes through', await ev(() => {
   const G = window.__game;
-  H.tap({ f: true });
   H.swapTo('jessie');
   H.nav(-10.5, 0); H.nav(-7, 0); H.nav(-6.6, -2.7);
-  return G.barn.loaf && H.P().plate1 && G.jess.x > -8;
+  H.wait(3); // long enough for an unanchored Barnaby to follow her or wander off for a nap
+  return !G.barn.loaf && H.P().plate1 && G.jess.x > -8;
 }));
 check('GATE: Jessie cannot scramble the book wall even from loafed Barnaby', await ev(() => {
   const G = window.__game;
@@ -172,7 +202,6 @@ check('Jessie pulls the lever: gate locks open', await ev(() => { H.tap({ f: tru
 check('GATE: Barnaby cannot hop the plateau without the cushion', await ev(() => {
   const G = window.__game;
   H.swapTo('barnaby');
-  H.tap({ f: true });
   H.nav(-10.5, 0); H.nav(-6, 0); H.nav(0.5, -3.7);
   H.nav(5, -3.7, { timeout: 4 });
   H.wait(1);
